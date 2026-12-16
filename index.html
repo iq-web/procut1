@@ -581,7 +581,7 @@ html.intro .hero .lg,html.intro .hero .lg *,html.intro .hero .lg::before,html.in
 
 <div class="wrap"><div class="stats" id="stats">
  <div class="stat g lite rv"><b class="cu" data-to="12" data-pre="+">0</b><span>سنة خبرة</span></div>
- <div class="stat g lite rv" style="--d:.06s"><b class="cu" data-to="5">0</b><span>حلاقين محترفين</span></div>
+ <div class="stat g lite rv" style="--d:.06s"><b class="cu" id="stB" data-to="5">0</b><span>حلاقين محترفين</span></div>
  <div class="stat g lite rv" style="--d:.12s"><b class="cu" data-to="40">0</b><span>يوماً مدة الدورة</span></div>
  <div class="stat g lite rv" style="--d:.18s"><b class="cu" data-to="12">0</b><span>ساعة دوام يومياً</span></div>
 </div></div>
@@ -742,7 +742,7 @@ var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','ا�
 
 /* ---------- render content ---------- */
 var go='<svg viewBox="0 0 24 24"><use href="#arw"/></svg>';
-function renderContent(){$('#svc').innerHTML=CATS.map(function(c,ci){return '<article class="g card spot rv" style="--d:'+(ci*.08)+'s"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+c.ic+'</svg></div><div><h3>'+c.t+'</h3><p>'+c.d+'</p></div></div>'+
+function renderContent(){var sB=document.getElementById('stB');if(sB){sB.dataset.to=BAR.length;if(sB.textContent!=='0')sB.textContent=BAR.length}$('#svc').innerHTML=CATS.map(function(c,ci){return '<article class="g card spot rv" style="--d:'+(ci*.08)+'s"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+c.ic+'</svg></div><div><h3>'+c.t+'</h3><p>'+c.d+'</p></div></div>'+
  c.it.map(function(i){return '<button class="it" type="button" data-sv="'+i.id+'"><span class="tx"><span class="n">'+i.n+'</span>'+(i.d?'<span class="d">'+i.d+'</span>':'')+'</span><span class="pr"><b>'+fmt(i.p)+'</b><small>د.ع</small>'+(i.vip?'<i>'+fmt(i.vip)+' مع احمد وضاح</i>':'')+'</span><span class="go">'+go+'</span></button>'}).join('')+'</article>'}).join('');
 $('#brs').innerHTML=BAR.map(function(b,i){var ic1='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6.5 8-6.5s7.2 2.5 8 6.5"/></svg>',ic2='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>';
  return '<article class="pc rv'+(b.feat?' feat':'')+'" style="--d:'+(i*.07)+'s"><div class="cd">'+
