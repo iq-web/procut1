@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /admin.html
+Sitemap: https://procut1.org/sitemap.xml
