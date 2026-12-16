@@ -502,6 +502,9 @@ transform:translateY(calc(var(--dp) * -.5));transition:transform .16s cubic-bezi
 .lat{direction:ltr;unicode-bidi:isolate}
 .dnN{margin:2px 0 4px;font-size:14px;line-height:1.9;color:var(--mut);text-align:center}.dnN b{color:var(--txt)}
 .dnb .btn.need{animation:waNeed 1.6s ease-in-out infinite}@keyframes waNeed{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#done.wa .dfx{display:none}#done.wa .tkt{display:none}
+.waHow{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35)}.waHow svg{width:30px;height:30px;flex:none;fill:#25d366}.waHow p{margin:0;font-size:15px;line-height:1.8}.waHow b{color:#25d366}
+#bkNext.waGo{background:linear-gradient(180deg,#2fe073,#1fb457);color:#fff;border-color:transparent}#bkNext.waGo svg{width:20px;height:20px;fill:currentColor;margin-inline-end:6px}
 
 html.intro .hero .lg,html.intro .hero .lg *,html.intro .hero .lg::before,html.intro .hero .lg::after{animation-play-state:paused!important}
 .hero .fallback{background:none}
@@ -640,8 +643,8 @@ html.intro .hero .lg,html.intro .hero .lg *,html.intro .hero .lg::before,html.in
    <div class="pane" data-p="bar" id="pBar"></div>
    <div class="pane" data-p="time"><div class="days" id="days"></div><div class="tlab">كل موعد ساعة كاملة · بتوقيت بغداد</div><div class="times" id="times"></div></div>
    <div class="pane" data-p="info"><label class="fl"><b>الاسم</b><input id="fName" autocomplete="name" maxlength="40" enterkeyhint="next"></label><label class="fl"><b>رقم الموبايل</b><input id="fPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="16" placeholder="07XX XXX XXXX" enterkeyhint="next"></label><label class="fl"><b>ملاحظة (اختياري)</b><textarea id="fNote" maxlength="240" placeholder="مثلاً: نوع القصّة اللي تريدها"></textarea></label></div>
-   <div class="pane" data-p="rev"><dl class="sum" id="sum"></dl><p class="note">نثبّت موعدك بجدول الصالون مباشرة، ويطلعلك رقم حجز.</p></div>
-   <div class="pane" data-p="done"><div class="done" id="done">
+   <div class="pane" data-p="rev"><dl class="sum" id="sum"></dl><div class="waHow"><svg><use href="#wa"/></svg><p>اضغط الزر الأخضر جوه،<br>ينفتح الواتساب والرسالة جاهزة،<br>اضغط <b>إرسال</b> وخلص.</p></div></div>
+   <div class="pane" data-p="done"><div class="done wa" id="done">
     <div class="dfx"><canvas id="dnC" aria-hidden="true"></canvas><svg class="dsv" viewBox="0 0 220 220" aria-hidden="true"><defs><clipPath id="dnCl"><circle cx="110" cy="110" r="72"/></clipPath><linearGradient id="dnG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9e2"/><stop offset=".3" stop-color="#d9607f"/><stop offset="1" stop-color="#4a1224"/></linearGradient><radialGradient id="dnHi" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
      <circle class="sw" cx="110" cy="110" r="74"/><circle class="sw s2" cx="110" cy="110" r="74"/><circle class="gb" cx="110" cy="110" r="72"/>
      <g clip-path="url(#dnCl)"><g class="lvl"><g transform="translate(0 6)"><path class="wv b" d="M0 0C27.5-9 82.5 9 110 0S192.5-9 220 0 302.5 9 330 0 412.5-9 440 0V230H0Z"/></g><path class="wv a" d="M0 0C27.5-9 82.5 9 110 0S192.5-9 220 0 302.5 9 330 0 412.5-9 440 0V230H0Z"/></g></g>
@@ -802,7 +805,7 @@ function loadContent(){return sb('/rest/v1/pc_content?id=eq.1&select=data,update
  applyC(x.data);renderContent();openState();if(bk.on&&cur()!=='done'){if(bk.sv&&!SV[bk.sv]){bk.sv=null;bk.i=0}if(bk.bar&&bk.bar!=='any'&&BI[bk.bar]==null){bk.bar=null;bk.fix=false;bk.i=0}render()}},function(){})}
 loadContent();document.addEventListener('visibilitychange',function(){if(!document.hidden)loadContent()});
 function markWa(id){if(!id)return;try{fetch(SB.url+'/rest/v1/rpc/pc_mark_wa',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({p_id:id})}).catch(function(){})}catch(e){}}
-$('#dnWa').addEventListener('click',function(){markWa(bk.rowId);bk.waSent=true;setTimeout(function(){$('#dnWa').classList.remove('need');$('#dnWaT').textContent='ما انفتح الواتساب؟ اضغط مرة ثانية';$('#dnH').textContent='تمام يا '+bk.first;$('#dnP').textContent='إذا ضغطت «إرسال» بالواتساب، حجزك انثبت ونشوفك بموعدك.';$('#dnN').textContent='';$('#dnOk').hidden=false},700)});
+$('#dnWa').addEventListener('click',function(){markWa(bk.rowId);bk.waSent=true});
 function slotErr(e){return e&&(/slot_taken|barber_off|closed_day|bad_time/.test(e.msg||'')||(e.code==='23505'&&/slot/.test(e.msg||'')))}
 /* ---------- booking (single choice) ---------- */
 var bk={on:false,i:0,sv:null,bar:null,day:null,time:null,dir:1,tk:{},sending:false};
@@ -817,7 +820,7 @@ function isTaken(m){var b0=resId();if(BI[b0]!=null&&offOn(BAR[BI[b0]],bk.day.key
  if(b!=='skin'&&b!=='nails'&&at.filter(function(x){return x.barber!=='skin'&&x.barber!=='nails'}).length>=BAR.filter(function(x){return !offOn(x,bk.day.key)}).length)return true;
  return b!=='any'&&at.some(function(x){return x.barber===b})}
 var sheet=$('#bk');
-var TITLE={svc:'اختر الخدمة',bar:'اختر حلاقك',time:'اختر اليوم والوقت',info:'بياناتك',rev:'راجع حجزك',done:'تم'};
+var TITLE={svc:'اختر الخدمة',bar:'اختر حلاقك',time:'اختر اليوم والوقت',info:'بياناتك',rev:'ثبّت الحجز بالواتساب',done:'تم'};
 function barNote(){var b=bk.bar&&bk.bar!=='any'&&BAR.filter(function(x){return x.id===bk.bar})[0];if(!b)return '';var w=b.id==='waddah';if(!bk.fix&&!w)return '';return '<div class="wnote"><img src="'+pic(b)+'" alt="" style="object-position:'+(b.op||'50% 30%')+'"><span><b>حجزك ويه '+b.n+'</b>'+(w?'كل الخدمات بسعر ثابت '+fmt(WADDAH)+' د.ع':'اختر الخدمة وبعدها الوقت مباشرة')+'</span>'+(bk.fix?'<button type="button" class="wchg" data-unfix>تغيير</button>':'')+'</div>'}
 function renderSteps(){var f=flow();$('#steps').innerHTML=f.map(function(_,i){return '<i class="'+(i<=bk.i?'on':'')+'"></i>'}).join('');$('#bkS').textContent='STEP '+(bk.i+1)+' / '+f.length}
 function flow(){var f=['svc'];if((!bk.sv||hasBar())&&!(bk.fix&&bk.bar&&bk.bar!=='any'))f.push('bar');return f.concat(['time','info','rev'])}
@@ -839,7 +842,7 @@ function render(){var f=flow(),c=cur(),n=f.length;$('#bkT').textContent=TITLE[c]
  $('#steps').innerHTML=f.map(function(_,i){return '<i class="'+(i<=bk.i?'on':'')+'"></i>'}).join('');
  $$('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.p===c);p.classList.toggle('back',bk.dir<0)});
  $('#err').textContent='';$('#sft').style.display=c==='done'?'none':'';$('#bkBack').style.visibility=bk.i===0?'hidden':'visible';
- $('#bkNext').disabled=false;$('#bkNext').innerHTML=c==='rev'?'ثبّت الحجز بالواتساب<svg class="ar"><use href="#arw"/></svg>':'التالي<svg class="ar"><use href="#arw"/></svg>';setTot();
+ $('#bkNext').disabled=false;$('#bkNext').classList.toggle('waGo',c==='rev');$('#bkNext').innerHTML=c==='rev'?'<svg><use href="#wa"/></svg>ثبّت الحجز بالواتساب':'التالي<svg class="ar"><use href="#arw"/></svg>';setTot();
  if(c==='svc')$('#pSvc').innerHTML=barNote()+CATS.map(function(g){return '<div class="grp"><b>'+g.t+'</b>'+g.it.map(function(i){var on=bk.sv===i.id;return '<button type="button" class="opt'+(on?' on':'')+'" data-o="'+i.id+'" role="radio" aria-checked="'+on+'"><span class="rd"></span><span class="tx"><span class="n">'+i.n+'</span>'+(i.d?'<span class="d">'+i.d+'</span>':'')+'</span><span class="p">'+(bk.bar==='waddah'?fmt(WADDAH):(i.vip?'من ':'')+fmt(i.p))+'</span></button>'}).join('')+'</div>'}).join('');
  if(c==='bar'){var s=bk.sv&&SV[bk.sv];$('#pBar').innerHTML='<button type="button" class="opt'+(bk.bar==='any'?' on':'')+'" data-b="any" role="radio"><span class="av any"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.4c2.4.2 4 1.9 4.5 4.6"/></svg></span><span class="tx"><span class="n">أول حلاق متاح</span><span class="d">نختار لك الأقرب وقتاً</span></span>'+(s?'<span class="p">'+fmt(s.p)+'</span>':'')+'<span class="rd"></span></button>'+
   BAR.map(function(b){var on=bk.bar===b.id,p=s?(b.id==='waddah'?WADDAH:s.p):b.id==='waddah'?WADDAH:0;return '<button type="button" class="opt'+(on?' on':'')+'" data-b="'+b.id+'" role="radio" aria-checked="'+on+'"><span class="av"><img src="'+pic(b)+'" alt=""></span><span class="tx"><span class="n">'+b.n+'</span><span class="d">'+b.y+' سنة خبرة · '+b.r+'</span></span>'+(p?'<span class="p">'+fmt(p)+'</span>':'')+'<span class="rd"></span></button>'}).join('')}
@@ -875,17 +878,17 @@ $('#bkBack').addEventListener('click',function(){step(-1)});
 $('#bkNext').addEventListener('click',function(){if(cur()==='rev'){send();return}step(1)});
 function send(){if(bk.sending)return;var D=bk.day,nm=$('#fName').value.trim(),ph=normPhone($('#fPhone').value),n=$('#fNote').value.trim(),bn=hasBar()?(bk.bar==='any'?'أول حلاق متاح':BAR[BI[bk.bar]].n):'';
  var row={id:newCode(),type:'booking',name:nm,phone:ph,services:[bk.sv],barber:resId(),date:D.key,time:hm(bk.time),total:price(),status:'new'};if(n)row.note=n;
- bk.sending=true;var nb=$('#bkNext');nb.disabled=true;nb.textContent='نثبّت موعدك…';$('#err').textContent='';
+ bk.sending=true;var nb=$('#bkNext');nb.disabled=true;nb.textContent='نفتح الواتساب…';$('#err').textContent='';
  var done=function(saved){bk.sending=false;var L=['مرحباً PRO CUT، أريد أثبّت حجزي'+(saved?' رقم '+row.id:'')+':','• الخدمة: '+SV[bk.sv].n];if(bn)L.push('• الحلاق: '+bn);
   L.push('• اليوم: '+dlabel(D)+' '+D.d+' '+MO[D.m]+' '+D.y,'• الوقت: '+tlabel(bk.time)+ampm(bk.time),'• الاسم: '+nm,'• الموبايل: '+ph);if(n)L.push('• ملاحظة: '+n);L.push('','السعر: '+fmt(price())+' د.ع');
   $('#dnWa').href=wa(L.join('\n'));var tr=[];if(saved)tr.push(['رقم الحجز',row.id,'cd']);tr.push(['الخدمة',SV[bk.sv].n]);if(bn)tr.push(['الحلاق',bn]);tr.push(['الموعد',(D.i<2?dlabel(D)+' ':'')+WD[D.w]+' · '+tlabel(bk.time)+ampm(bk.time)],['السعر',fmt(price())+' د.ع','pr']);
   $('#dnT').innerHTML=tr.map(function(r){return '<div'+(r[2]?' class="'+r[2]+'"':'')+'><span>'+r[0]+'</span><b'+(r[2]==='cd'?' dir="ltr"':'')+'>'+esc(r[1])+'</b></div>'}).join('');
   bk.saved=saved;bk.waSent=false;bk.rowId=saved?row.id:null;bk.first=nm.split(' ')[0];$('#dnOk').hidden=true;$('#dnWa').classList.add('need');$('#dnWaT').textContent='دزّ الحجز على الواتساب';
-  $('#dnH').textContent='باقي خطوة وحدة يا '+bk.first;$('#dnP').textContent=(saved?'موعدك محجوز إلك 15 دقيقة بس. ':'')+'حجزك ما يتثبت إلا يوصلنا على الواتساب.';$('#dnN').innerHTML='١. اضغط الزر الأخضر فوگ<br>٢. ينفتح الواتساب والرسالة جاهزة، اضغط <b>إرسال</b>';
-  bk.dir=1;bk.i=flow().length;render();playDone()};
+  $('#dnH').textContent='اضغط «إرسال» بالواتساب';$('#dnP').textContent='حجزك يتثبت أول ما توصلنا رسالتك. إذا ما انفتح الواتساب، اضغط الزر الأخضر.';$('#dnN').textContent='';$('#dnWaT').textContent='افتح الواتساب';
+  bk.dir=1;bk.i=flow().length;render();var u=$('#dnWa').href;if(saved)markWa(row.id);bk.waSent=true;setTimeout(function(){$('#dnOk').hidden=false;$('#dnWa').classList.remove('need')},1500);setTimeout(function(){location.href=u},120)};
  saveRow(row).then(function(){done(true)},function(e){bk.sending=false;
   if(slotErr(e)){CC=null;loadContent();bk.tk={};tkAt=0;loadWeek(true);bk.time=null;bk.dir=-1;bk.i=flow().indexOf('time');render();$('#err').textContent='هذا الوقت انحجز قبل شوية، اختر وقت ثاني.';return}
-  if(e&&e.status&&e.status<500&&e.status!==401&&e.status!==404){nb.disabled=false;nb.innerHTML='ثبّت الحجز<svg class="ar"><use href="#arw"/></svg>';$('#err').textContent='صار خطأ بالبيانات، راجعها وجرّب مرة ثانية.';return}
+  if(e&&e.status&&e.status<500&&e.status!==401&&e.status!==404){nb.disabled=false;nb.innerHTML='<svg><use href="#wa"/></svg>ثبّت الحجز بالواتساب';$('#err').textContent='صار خطأ بالبيانات، راجعها وجرّب مرة ثانية.';return}
   done(false)})}
 (function(){var sh=$('.sheet'),y0=null,dy=0;sh.addEventListener('touchstart',function(e){if($('#sbody').scrollTop>0&&!e.target.closest('.grab,.shd'))return;if(e.target.closest('.days,input,textarea'))return;y0=e.touches[0].clientY;dy=0},{passive:true});
  sh.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'}},{passive:true});
