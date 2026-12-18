@@ -383,6 +383,7 @@ function barEd(id){var b=id?clone(C.barbers.filter(function(x){return x.id===id}
   '<div class="two"><label class="fl"><b>الاسم</b><input id="eN" value="'+esc(b.n)+'" maxlength="30"></label><label class="fl"><b>الاسم بالإنكليزي</b><input id="eE" dir="ltr" value="'+esc(b.en||'')+'" maxlength="30" placeholder="ALI"></label></div>'+
   '<div class="two"><label class="fl"><b>المسمّى</b><input id="eR" value="'+esc(b.r||'')+'" maxlength="30"></label><label class="fl"><b>سنين الخبرة</b><input id="eY" inputmode="numeric" dir="ltr" value="'+(b.y||'')+'"></label></div>'+
   '<label class="fl"><b>اللقب بالإنكليزي</b><input id="eT" dir="ltr" value="'+esc(b.ti||'')+'" maxlength="40" placeholder="FADE SPECIALIST"></label><label class="fl"><b>نبذة قصيرة</b><textarea id="eS" maxlength="120">'+esc(b.sp||'')+'</textarea></label><label class="fl"><b>التخصصات (بينها فاصلة)</b><input id="eG" value="'+esc((b.tags||[]).join('، '))+'" placeholder="التدريج، اللحية"></label>'+
+  '<div class="two"><label class="fl"><b>يبدي دوامه من</b><select id="eHf">'+opts(C.hours.open,C.hours.close-1,Math.max(+b.hf||0,C.hours.open))+'</select></label><label class="fl"><b>يخلص الساعة</b><select id="eHt">'+opts(C.hours.open+1,C.hours.close,Math.min(+b.ht||24,C.hours.close))+'</select></label></div>'+
   (b.id==='waddah'?'<label class="fl"><b>سعره الثابت لكل الخدمات</b><input id="eF" inputmode="numeric" dir="ltr" value="'+(b.flat||'')+'"></label>':'')+
   '<div class="sl">الحالة</div>'+seg2('eSt','c3',[['on','يشتغل'],['p','موقوف مؤقت'],['off','مخفي']],ed.st,'data-st')+
   '<div id="ePz"><div class="sl">مدة التوقيف</div>'+seg2('ePt','c3',[['manual','لحد ما أرجعه'],['dates','من تاريخ لتاريخ'],['weekly','أيام بالأسبوع']],ed.pt,'data-pt')+
@@ -401,6 +402,7 @@ function barSave(){var n=$('#eN').value.trim(),y=num($('#eY').value),b=clone(ed.
  if(!ed.id&&!ed.blob)return err('ضيف صورة للحلاق');
  if(ed.st==='p'){if(ed.pt==='manual')pz={t:'manual'};else if(ed.pt==='dates'){var f=$('#eF1').value,to=$('#eF2').value;if(!f||!to)return err('اختر تاريخ البداية والنهاية');if(to<f)return err('تاريخ النهاية لازم يكون بعد البداية');if(to<today())return err('هالأيام فاتت، اختر أيام جاية');pz={t:'dates',from:f,to:to}}
   else{if(!ed.days.length)return err('اختر يوم واحد على الأقل');if(ed.days.length===7)return err('إذا كل الأيام، اختر «لحد ما أرجعه»');pz={t:'weekly',days:ed.days.slice().sort()}}}
+ var hf=+$('#eHf').value,ht=+$('#eHt').value;if(ht<=hf)return err('ساعة نهاية دوامه لازم تكون بعد البداية');if(hf>C.hours.open)b.hf=hf;else delete b.hf;if(ht<C.hours.close)b.ht=ht;else delete b.ht;
  if(b.id==='waddah'){var fl=num($('#eF').value);if(fl<1000)return err('اكتب سعره الثابت بالدينار');b.flat=fl}
  b.id=ed.id||'b'+Date.now().toString(36).slice(-6);b.n=n;b.en=$('#eE').value.trim().toUpperCase();b.r=$('#eR').value.trim()||'حلاق';b.y=y;b.ti=$('#eT').value.trim().toUpperCase();b.sp=$('#eS').value.trim();
  b.tags=$('#eG').value.split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean).slice(0,4);if(!b.tags.length)b.tags=[b.r];b.on=ed.st!=='off';if(pz)b.pause=pz;else delete b.pause;
