@@ -138,7 +138,7 @@ main{padding:8px 0 calc(40px + env(safe-area-inset-bottom))}
 .dl div:last-child{border:0}.dl dt{color:var(--mut)}.dl dd{font-weight:600;text-align:end}
 .sl{font-size:12.5px;font-weight:600;color:var(--mut);margin:18px 4px 8px}
 .sts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.sts button{height:44px;border-radius:14px;font-size:13px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 0 rgba(0,0,0,.35);transition:transform .12s}
+.sts button{min-height:44px;padding:4px 6px;line-height:1.3;border-radius:14px;font-size:13px;font-weight:600;color:var(--mut);background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 0 rgba(0,0,0,.35);transition:transform .12s}
 .sts button:active{transform:translateY(2px)}
 .sts button.on{color:var(--wine);background:linear-gradient(180deg,#fff,var(--blush));box-shadow:var(--b3)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -158,6 +158,7 @@ main{padding:8px 0 calc(40px + env(safe-area-inset-bottom))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .fl+.fl{margin-top:0}#sh .fl+.fl,#sh .two{margin-top:12px}
 .card0{border-radius:24px;padding:18px;margin-top:14px}
 .row.off{opacity:.55}.row .tm.av{display:block;padding:0;overflow:hidden}.row .tm.av img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.tm.av .avi{display:grid;place-items:center;width:100%;height:100%;font-size:22px;font-weight:800;color:var(--cream);background:linear-gradient(145deg,#5a1a2c,#390F1B)}
 .ab.add{width:100%;color:var(--blush)}
 .hint{font-size:12.5px;color:var(--dim);margin:14px 4px 0;line-height:1.7}
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
@@ -354,7 +355,8 @@ function saveC(N,msg){var b=$('#edSave');if(b){b.disabled=true;b.textContent='ل
   function(e){if(b){b.disabled=false;b.textContent='حفظ'}if(e&&(e.status===401||e.message==='no session'))showLogin('انتهت الجلسة، سجّل دخول مرة ثانية.');else toast('ما انحفظ، تأكد من الإنترنت وجرّب مرة ثانية')})}
 function today(){return bgd().key}
 function dlab(key){var d=new Date(key+'T00:00:00Z');return WD[d.getUTCDay()]+' '+d.getUTCDate()+' '+MO[d.getUTCMonth()]}
-function bpic(b){return b.photo||'img/'+b.id+'.jpg'}
+function bpic(b){return b.photo||(b.id==='waddah'?'img/waddah.jpg':'')}
+function bini(b){var w=String(b.n||'').trim().split(/\s+/),s=w.length>1?w[w.length-1]:w[0]||'';s=s.replace(/^ال(?=..)/,'');return esc(s.charAt(0))}
 function live2(b){var p=b.pause;if(!p)return false;if(p.t==='dates')return p.to>=today();return true}
 function bst(b){if(b.on===false)return ['off','مخفي','cancelled'];var p=live2(b)&&b.pause;if(!p)return ['on','يشتغل','confirmed'];if(p.t==='manual'||offOn(b,today()))return ['p','موقوف','noshow'];return ['p','توقيف مجدول','new']}
 function ptext(b){var p=live2(b)&&b.pause;if(!p)return '';if(p.t==='manual')return 'موقوف لحد ما ترجعه بنفسك';if(p.t==='dates')return p.from===p.to?'موقوف يوم '+dlab(p.from):'موقوف من '+dlab(p.from)+' لحد '+dlab(p.to);return 'عطلته كل '+p.days.slice().sort().map(function(d){return WD[d]}).join(' و')}
@@ -366,7 +368,7 @@ function seg2(id,cls,items,v,attr){return '<div class="sts '+cls+'" id="'+id+'">
 function siteV(){var h=seg2('sub','c3 ain',[['svc','الخدمات'],['bar','الحلاقين'],['hrs','الدوام']],sub,'data-sub');
  if(!C){$('#view').innerHTML=h+empty('لحظة…','نجيب بيانات الموقع.');return}
  if(sub==='svc')h+=Object.keys(CM).map(function(cat){return '<div class="sl">'+CM[cat]+'</div><div class="list">'+C.services.filter(function(s){return s.cat===cat}).map(function(s){return '<button type="button" class="row g ain'+(s.on===false?' off':'')+'" data-es="'+esc(s.id)+'"><div class="tm"><b class="num">'+kk(s.p)+'</b><small>'+(s.p%1000?'د.ع':'ألف')+'</small></div><div class="bd"><div class="nm"><span>'+esc(s.n)+'</span>'+(s.on===false?'<i class="pill cancelled">مخفية</i>':'')+'</div><div class="ds">'+esc(s.d||'بدون وصف')+'</div></div></button>'}).join('')+'<button type="button" class="ab add" data-ns="'+cat+'">+ إضافة خدمة</button></div>'}).join('')+'<p class="hint">سعر الحلاقة الكاملة ويه احمد وضاح تعدّله من صفحته بقسم الحلاقين. احمد وضاح ياخذ حلاقة كاملة بس.</p>';
- else if(sub==='bar')h+='<div class="list" style="margin-top:14px">'+C.barbers.map(function(b){var st=bst(b);return '<button type="button" class="row g ain'+(st[0]!=='on'?' off':'')+'" data-eb="'+esc(b.id)+'"><div class="tm av"><img src="'+esc(bpic(b))+'" alt=""></div><div class="bd"><div class="nm"><span>'+esc(b.n)+'</span><i class="pill '+st[2]+'">'+st[1]+'</i></div><div class="ds">'+esc(ptext(b)||((b.r||'حلاق')+' · '+(b.y||0)+' سنة خبرة'))+'</div></div>'+(b.flat?'<div class="pr num">'+money(b.flat)+'</div>':'')+'</button>'}).join('')+'<button type="button" class="ab add" data-nb>+ إضافة حلاق</button></div><p class="hint">الحلاق الموقوف يبقى بصفحته بالموقع، بس مواعيده تتسكّر بأيام التوقيف. المخفي ينشال من الموقع كله.</p>';
+ else if(sub==='bar')h+='<div class="list" style="margin-top:14px">'+C.barbers.map(function(b){var st=bst(b);return '<button type="button" class="row g ain'+(st[0]!=='on'?' off':'')+'" data-eb="'+esc(b.id)+'"><div class="tm av">'+(bpic(b)?'<img src="'+esc(bpic(b))+'" alt="">':'<span class="avi">'+bini(b)+'</span>')+'</div><div class="bd"><div class="nm"><span>'+esc(b.n)+'</span><i class="pill '+st[2]+'">'+st[1]+'</i></div><div class="ds">'+esc(ptext(b)||((b.r||'حلاق')+' · '+(b.y||0)+' سنة خبرة'))+'</div></div>'+(b.flat?'<div class="pr num">'+money(b.flat)+'</div>':'')+'</button>'}).join('')+'<button type="button" class="ab add" data-nb>+ إضافة حلاق</button></div><p class="hint">الحلاق الموقوف يبقى بصفحته بالموقع، بس مواعيده تتسكّر بأيام التوقيف. المخفي ينشال من الموقع كله.</p>';
  else{var o=C.hours;h+='<div class="g card0 ain"><div class="two"><label class="fl"><b>يفتح الساعة</b><select id="hO">'+opts(8,20,o.open)+'</select></label><label class="fl"><b>يسد الساعة</b><select id="hC">'+opts(o.open+1,24,o.close)+'</select></label></div><div class="sl">أيام العطلة</div>'+
   '<div class="sts c7" id="hD">'+WD.map(function(d,i){return '<button type="button" data-dw="'+i+'" class="'+(o.closed.indexOf(i)>=0?'on':'')+'">'+d.replace('ال','')+'</button>'}).join('')+'</div><p class="hint">مواعيد الحجز بالموقع تطلع بس بين هالساعات، وأيام العطلة ما تطلع بالحجز.</p><button class="pri" id="edSave" type="button" data-hsave>حفظ</button></div>'}
  $('#view').innerHTML=h}
@@ -379,10 +381,11 @@ function svcEd(id,cat){var s=id?C.services.filter(function(x){return x.id===id})
   '<p class="msg" id="eM"></p><button class="pri" id="edSave" type="button" data-ssave>حفظ</button>'+(id?'<button class="ab del" type="button" data-sdel>حذف الخدمة</button>':''))}
 function barEd(id){var b=id?clone(C.barbers.filter(function(x){return x.id===id})[0]||null):{n:'',en:'',ti:'BARBER',r:'حلاق',y:'',sp:'',tags:[],on:true};if(!b)return;var p=live2(b)?b.pause:null;
  ed={k:'bar',id:id,b:b,st:b.on===false?'off':p?'p':'on',pt:p?p.t:'manual',days:p&&p.t==='weekly'?p.days.slice():[],blob:null};var t0=today(),t4=new Date(Date.parse(t0+'T00:00:00Z')+3*864e5).toISOString().slice(0,10);
- openEd(hdr(id?esc(b.n):'حلاق جديد',id?esc(b.en||''):'')+'<div class="ph"><img id="ePh" src="'+(id?esc(bpic(b)):'data:image/gif;base64,R0lGODlhAQABAAAAACw=')+'" alt=""><button type="button" class="ab" data-pick>'+(id?'تغيير الصورة':'إضافة صورة')+'</button></div>'+
+ openEd(hdr(id?esc(b.n):'حلاق جديد',id?esc(b.en||''):'')+'<div class="ph"><img id="ePh" src="'+(id&&bpic(b)?esc(bpic(b)):'data:image/gif;base64,R0lGODlhAQABAAAAACw=')+'" alt=""><button type="button" class="ab" data-pick>'+(id?'تغيير الصورة':'إضافة صورة')+'</button></div>'+
   '<div class="two"><label class="fl"><b>الاسم</b><input id="eN" value="'+esc(b.n)+'" maxlength="30"></label><label class="fl"><b>الاسم بالإنكليزي</b><input id="eE" dir="ltr" value="'+esc(b.en||'')+'" maxlength="30" placeholder="ALI"></label></div>'+
   '<div class="two"><label class="fl"><b>المسمّى</b><input id="eR" value="'+esc(b.r||'')+'" maxlength="30"></label><label class="fl"><b>سنين الخبرة</b><input id="eY" inputmode="numeric" dir="ltr" value="'+(b.y||'')+'"></label></div>'+
   '<label class="fl"><b>اللقب بالإنكليزي</b><input id="eT" dir="ltr" value="'+esc(b.ti||'')+'" maxlength="40" placeholder="FADE SPECIALIST"></label><label class="fl"><b>نبذة قصيرة</b><textarea id="eS" maxlength="120">'+esc(b.sp||'')+'</textarea></label><label class="fl"><b>التخصصات (بينها فاصلة)</b><input id="eG" value="'+esc((b.tags||[]).join('، '))+'" placeholder="التدريج، اللحية"></label>'+
+  (b.id!=='waddah'?'<div class="fl"><b>الخدمات اللي يسويها</b><div class="sts c3" id="eS">'+C.services.filter(function(s){return s.cat==='hair'}).map(function(s){return '<button type="button" data-esv="'+esc(s.id)+'" class="'+(!b.only||!b.only.length||b.only.indexOf(s.id)>=0?'on':'')+'">'+esc(s.n)+'</button>'}).join('')+'</div><p class="hint">الخدمات المعلّمة بس تطلع للزبون من يختار هذا الحلاق.</p></div>':'')+
   '<label class="fl"><b>رقم واتساب الحلاق</b><input id="eW" inputmode="tel" dir="ltr" placeholder="07xxxxxxxxx" value="'+(b.wa?'0'+String(b.wa).slice(3):'')+'"><small class="hint">حجوزاته توصل على هذا الرقم. إذا تخليه فارغ توصل على رقم المحل.</small></label>'+
   '<div class="two"><label class="fl"><b>يبدي دوامه من</b><select id="eHf">'+opts(C.hours.open,C.hours.close-1,Math.max(+b.hf||0,C.hours.open))+'</select></label><label class="fl"><b>يخلص الساعة</b><select id="eHt">'+opts(C.hours.open+1,C.hours.close,Math.min(+b.ht||24,C.hours.close))+'</select></label></div>'+
   (b.id==='waddah'?'<label class="fl"><b>سعر الحلاقة الكاملة وياه</b><input id="eF" inputmode="numeric" dir="ltr" value="'+(b.flat||'')+'"></label>':'')+
@@ -403,6 +406,7 @@ function barSave(){var n=$('#eN').value.trim(),y=num($('#eY').value),b=clone(ed.
  if(!ed.id&&!ed.blob)return err('ضيف صورة للحلاق');
  if(ed.st==='p'){if(ed.pt==='manual')pz={t:'manual'};else if(ed.pt==='dates'){var f=$('#eF1').value,to=$('#eF2').value;if(!f||!to)return err('اختر تاريخ البداية والنهاية');if(to<f)return err('تاريخ النهاية لازم يكون بعد البداية');if(to<today())return err('هالأيام فاتت، اختر أيام جاية');pz={t:'dates',from:f,to:to}}
   else{if(!ed.days.length)return err('اختر يوم واحد على الأقل');if(ed.days.length===7)return err('إذا كل الأيام، اختر «لحد ما أرجعه»');pz={t:'weekly',days:ed.days.slice().sort()}}}
+ if(b.id!=='waddah'){var on=$$('#eS button.on').map(function(x){return x.dataset.esv}),all=$$('#eS button').length;if(!on.length)return err('اختر خدمة وحدة على الأقل يسويها الحلاق');if(on.length===all)delete b.only;else b.only=on}
  var wr=$('#eW').value.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^\d]/g,'').replace(/^00/,'');if(wr){if(/^07\d{9}$/.test(wr))wr='964'+wr.slice(1);else if(/^7\d{9}$/.test(wr))wr='964'+wr;if(!/^9647\d{9}$/.test(wr))return err('رقم الواتساب مو صحيح، اكتبه مثل 07701234567');b.wa=wr}else delete b.wa;
  var hf=+$('#eHf').value,ht=+$('#eHt').value;if(ht<=hf)return err('ساعة نهاية دوامه لازم تكون بعد البداية');if(hf>C.hours.open)b.hf=hf;else delete b.hf;if(ht<C.hours.close)b.ht=ht;else delete b.ht;
  if(b.id==='waddah'){var fl=num($('#eF').value);if(fl<1000)return err('اكتب سعره الثابت بالدينار');b.flat=fl}
@@ -433,6 +437,7 @@ $('#sh').addEventListener('click',function(e){if(!ed)return;var x;
  if(x=e.target.closest('[data-st]')){ed.st=x.dataset.st;pzSync();return}
  if(x=e.target.closest('[data-pt]')){ed.pt=x.dataset.pt;pzSync();return}
  if(x=e.target.closest('[data-pw]')){var d=+x.dataset.pw,k=ed.days.indexOf(d);if(k<0)ed.days.push(d);else ed.days.splice(k,1);x.classList.toggle('on',k<0);return}
+ if(x=e.target.closest('[data-esv]')){x.classList.toggle('on');return}
  if(e.target.closest('[data-pick]')){$('#fPh').click();return}
  if(e.target.closest('[data-bsave]')){barSave();return}
  if(e.target.closest('[data-bdel]')){if(C.barbers.length<2){err('لازم يبقى حلاق واحد على الأقل');return}if(!confirm('تحذف '+ed.b.n+' من الموقع؟ حجوزاته القديمة تبقى باللوحة.'))return;var M=clone(C);M.barbers=M.barbers.filter(function(y){return y.id!==ed.id});saveC(M,'انحذف الحلاق')}});
